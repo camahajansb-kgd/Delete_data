@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Account &amp; Data — Daily Profit - for small business</title>
+  <style>
+    :root {
+      --bg: #f4f5fb;
+      --card: #ffffff;
+      --ink: #171a2b;
+      --muted: #5a607a;
+      --accent: #4353d9;
+      --accent-soft: #eef0ff;
+      --border: #dde1ef;
+      --danger: #c63d3d;
+      --danger-soft: #fdf2f2;
+      --emerald: #0f766e;
+      --emerald-soft: #effaf8;
+      --amber: #b45309;
+      --amber-soft: #fef6e7;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1220;
+        --card: #181c2e;
+        --ink: #edf0fa;
+        --muted: #a6aec9;
+        --accent: #8290ff;
+        --accent-soft: #22294a;
+        --border: #2a314d;
+        --danger: #f87171;
+        --danger-soft: #311c21;
+        --emerald: #34d399;
+        --emerald-soft: #132c29;
+        --amber: #fbbf24;
+        --amber-soft: #2f2614;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 16px 56px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--danger);
+      border-radius: 20px;
+      padding: 32px 28px;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 6px;
+      word-break: break-word;
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 16px;
+    }
+
+    .section h2 {
+      margin: 0 0 12px;
+      font-size: 1.22rem;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ol, ul {
+      margin: 0 0 12px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .step-card {
+      background: var(--danger-soft);
+      border: 1px solid rgba(198, 61, 61, 0.28);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 12px 0;
+    }
+
+    .email-card {
+      background: var(--accent-soft);
+      border: 1px solid rgba(67, 83, 217, 0.25);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 12px 0;
+    }
+
+    .note-card {
+      background: var(--amber-soft);
+      border: 1px solid rgba(180, 83, 9, 0.25);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      font-size: 0.94rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .pill-deleted {
+      display: inline-block;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pill-kept {
+      display: inline-block;
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <span class="badge">Account &amp; Data Deletion</span>
+      <h1>Delete Account &amp; Data</h1>
+      <p class="subtitle">
+        How to permanently delete your account and associated cloud and app-saved data for
+        <strong>Daily Profit - for small business</strong>.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <strong>App Name</strong>
+          <span>Daily Profit - for small business</span>
+        </div>
+        <div class="meta-item">
+          <strong>Package Name</strong>
+          <code>com.aistudio.dailyprofit.vqmzpt</code>
+        </div>
+        <div class="meta-item">
+          <strong>Developer / Business</strong>
+          <span>[Krishna Graphics & Developer]</span>
+        </div>
+        <div class="meta-item">
+          <strong>Last Updated</strong>
+          <span>[25/12/2026]</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2>Option 1: Delete Immediately Inside the App (Recommended)</h2>
+      <p>
+        If you currently have the app installed and can sign in with your Google account, you can permanently
+        delete your account and all cloud data right away:
+      </p>
+      <div class="step-card">
+        <ol style="margin-bottom: 0;">
+          <li>Open <strong>Daily Profit - for small business</strong> and make sure you are signed in.</li>
+          <li>Open the top-right <strong>Settings menu</strong> and tap <strong>Delete Account &amp; Data</strong> (also available at the bottom of <strong>Company Settings &amp; Branding</strong>).</li>
+          <li>Review the list of data that will be removed, check the acknowledgment box (<em>"I understand this action is permanent and cannot be undone."</em>), and tap <strong>Verify &amp; Delete Forever</strong>.</li>
+          <li>Re-verify your currently signed-in Google account when prompted.</li>
+          <li>Wait for the deletion progress indicator to finish. You will be signed out and returned to the sign-in screen automatically.</li>
+        </ol>
+      </div>
+      <p>
+        <strong>Processing time:</strong> Immediate upon completing Google verification.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Option 2: Request Deletion by Email (Without App Access)</h2>
+      <p>
+        If you have already uninstalled the app or can no longer access it, you can request account and data
+        deletion by emailing our support contact:
+      </p>
+      <div class="email-card">
+        <ul style="margin-bottom: 0;">
+          <li><strong>Send email to:</strong> <code>[sm9637006799@gmail.com]</code></li>
+          <li><strong>From:</strong> The same Google email address used to sign in to the app</li>
+          <li><strong>Subject:</strong> <code>Account &amp; Data Deletion Request - Daily Profit</code></li>
+          <li><strong>Body:</strong> Confirm that you want your account and all associated cloud data permanently deleted (include your app-registered Google email address).</li>
+        </ul>
+      </div>
+      <p>
+        <strong>Processing time:</strong> Verified email requests are processed and permanently deleted within
+        <strong>7 to 30 days</strong>. We will send a confirmation reply once deletion is complete.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>What Data Is Deleted, Kept &amp; Retention Period</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Data Category</th>
+            <th>Status</th>
+            <th>Details &amp; Retention Period</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Google-linked Account (Firebase Auth)</strong></td>
+            <td><span class="pill-deleted">Deleted</span></td>
+            <td>Firebase Authentication user record, UID link, and credential session are permanently deleted immediately (in-app) or within 7–30 days (email request).</td>
+          </tr>
+          <tr>
+            <td><strong>Cloud Business Database (Cloud Firestore)</strong></td>
+            <td><span class="pill-deleted">Deleted</span></td>
+            <td>All 10 user-scoped collections are permanently erased: Company Settings (including logo), Inventory &amp; Batches/BOM, Sales Bills, Sales Orders, Purchases, Expenses (including attached bill photos), Customer Ledger, Receipts, Task Reminders, and To-do Items (including Restore Bin items).</td>
+          </tr>
+          <tr>
+            <td><strong>App-Saved Local Files</strong></td>
+            <td><span class="pill-deleted">Deleted</span></td>
+            <td>Expense bill photos stored in app-internal storage, cached PDF invoices, temporary camera files, and app-managed auto-backup files are deleted during in-app deletion (or when you uninstall the app).</td>
+          </tr>
+          <tr>
+            <td><strong>Manual Backups &amp; Shared Files</strong></td>
+            <td><span class="pill-kept">Not Managed by App</span></td>
+            <td>Backup JSON files, CSV reports, or PDF invoices that you manually exported to your device storage, Google Drive, or shared via WhatsApp remain under your control until you delete them yourself.</td>
+          </tr>
+          <tr>
+            <td><strong>Additional Retention</strong></td>
+            <td><span class="pill-kept">None</span></td>
+            <td>We do not retain copies of deleted business records on separate servers after deletion completes. Minimal standard infrastructure logs handled automatically by Google Firebase follow <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note-card">
+        <strong>Tip before deleting:</strong> Deletion is permanent and cannot be undone. If you want to keep a
+        copy of your records for accounting or tax purposes, export a full JSON backup or CSV reports from
+        <strong>Backup &amp; Restore</strong> before deleting your account.
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Privacy Policy &amp; Contact</h2>
+      <p>
+        For full details on how we handle data, read our
+        <a href="https://camahajansb-kgd.github.io/DailyProfit-PrivacyPolicy/Index.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
+      </p>
+      <p>
+        Questions about account deletion? Contact <strong>[Krishna Graphics & Developer]</strong> at
+        <strong>[sm9637006799@gmail.com]</strong>.
+      </p>
+    </section>
+
+    <footer>
+      Account &amp; Data Deletion Page — Daily Profit - for small business (<code>com.aistudio.dailyprofit.vqmzpt</code>)
+    </footer>
+  </main>
+</body>
+</html>
